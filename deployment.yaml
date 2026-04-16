@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: login-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: login-system
+  template:
+    metadata:
+      labels:
+        app: login-system
+    spec:
+      containers:
+      - name: login-system
+        image: deepak340/login-system
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: login-system-service
+spec:
+  selector:
+    app: login-system
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: LoadBalancer
